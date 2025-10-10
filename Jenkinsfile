@@ -9,7 +9,7 @@ pipeline {
                 script {
                     echo 'incrementing app version....'
                     // Increment the version using Maven
-                    sh 'mvn build-helper:parse-version version:set \
+                    sh 'mvn build-helper:parse-version versions:set \
                         -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
                         version:commit'
 
