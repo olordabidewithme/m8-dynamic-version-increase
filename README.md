@@ -78,6 +78,19 @@ stage('build app') {
 	- clean : This phase cleans the project by deleting the target directory, which is where Maven stores compiled code, packaged applications, and other build artifacts. This ensures that any previous build artifacts are removed, allowing for a fresh build.
 
 
+## Add stage "commit version update"
+
+## Install "Ignore Committer Strategy"
+	- Manage Jenkins > Available plugins 
+		- Search "Ignore Committer Strategy" and install
+
+## Navigate to branch source
+	- Build strategies
+		- Ignore Committer Strategy
+			- Don't trigger build for pushes..
+				- jenkins@mail.com
+			- Tick "Allow build when a changeset..."
+
 ## Additional Notes :
 
 mvn: This is the command to run Maven, a build automation tool used primarily for Java projects.
@@ -93,3 +106,4 @@ It constructs a new version string in the format major.minor.incremental, utiliz
 versions:commit: This command commits the changes made by versions:set, ensuring that the new version is saved in the pom.xml.
 
 
+testing: testing
