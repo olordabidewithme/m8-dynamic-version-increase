@@ -11,7 +11,7 @@ pipeline {
                     // Increment the version using Maven
                     sh 'mvn build-helper:parse-version versions:set \
                         -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
-                        version:commit'
+                        versions:commit'
 
                     // Read version from pom.xml
                     def matcher = readFile('pom.xml') =~ '<version>(.+)</version>'
