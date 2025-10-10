@@ -10,7 +10,7 @@ pipeline {
                     echo 'incrementing app version....'
                     // Increment the version using Maven
                     sh 'mvn build-helper:parse-version version:set \
-                        -DnewVersion=${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.${parsedVersion.nextIncrementalVersion} \
+                        -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} \
                         version:commit'
 
                     // Read version from pom.xml
